@@ -53,42 +53,30 @@ uv --version
  
 ---
 
-## Step 6 - Install everything for the course. No problem re-running. 
+## Step 6 - Install everything for the course. No problem re-running. Also commit to own github repo
 
 cd C:\ws\agentic-ai\
 uv sync
  
+git add .
+git status
+git commit -m "Add uv project config, lock file and course content"
+git push
 
  
 ---
 
-## Step 7 - Create your `.env` file and add your API key
+## Step 7 - Create your `.env` file and add your API key. https://console.mistral.ai/api-keys   (nerdysrisha email)
 
-1. Create your own copy of the example settings file. In the VS Code terminal, run the command for your computer:
+1. Create your own copy of the example settings file.  Here i have free mistral account, gotten an api key and using it. 
 
-   **Windows:**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
 
-   **Mac:**
-   ```bash
-   cp .env.example .env
-   ```
+Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+Add-Content .env "`nMISTRAL_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxapikeyxxxxxxxxxxxxxxxxxxxxx"
+Select-String MISTRAL .env
 
-2. Click the new **`.env`** file in the Explorer panel to open it.
-3. Create your OpenAI API key (see [`Managing_Secrets.md`](Managing_Secrets.md), Part A - billing must be enabled).
-4. In `.env`, replace `your-openai-api-key-here` with your key. Keep it on one line, with **no quotes and no spaces**:
-
-   ```
-   OPENAI_API_KEY=sk-...your key...
-   ```
-
-5. Save the file: `Ctrl + S` (`Cmd + S` on a Mac).
-
-You only need the keys for the lessons you are running. Each Part's `readme.md` lists them.
-Never share your `.env` file, and never paste a key into a notebook, a screenshot or a Q&A question.
-
+ 
 ---
 
 ## Step 8 - Run your first notebook
